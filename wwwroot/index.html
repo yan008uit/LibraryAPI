@@ -1,0 +1,77 @@
+﻿<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="UTF-8">
+    <title>Bokliste</title>
+    <link rel="stylesheet" href="css/site.css">
+    <script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
+    <script src="js/scripts.js" defer></script>
+
+</head>
+<body>
+
+    <h1>Bokliste</h1>
+    <div id="messages"></div>
+
+    <table id="books-table">
+        <thead>
+            <tr>
+                <th data-column="title">Tittel <span class="sort-arrow"></span></th>
+                <th data-column="author">Forfatter <span class="sort-arrow"></span></th>
+                <th data-column="category">Kategori <span class="sort-arrow"></span></th>
+                <th data-column="year">År <span class="sort-arrow"></span></th>
+                <th data-column="description">Beskrivelse <span class="sort-arrow"></span></th>
+                <th>Rediger / Slett</th>
+            </tr>
+        </thead>
+        <tbody></tbody>
+    </table>
+
+    <form id="add-book-form">
+        <h2>Legg til / Oppdater bok</h2>
+        <input type="hidden" id="bookId" name="bookId">
+
+        <div class="form-group">
+            <label>Tittel</label>
+            <input type="text" id="title" required>
+        </div>
+
+        <div class="form-group">
+            <label>År</label>
+            <input type="number" id="year" required>
+        </div>
+
+        <div class="form-group">
+            <label>Forfatter</label>
+            <select id="authorId">
+                <option value="" disabled selected>Velg forfatter</option>
+            </select>
+            <div id="newAuthorDiv" style="display:none;" class="form-group">
+                <label>Ny Forfatter</label>
+                <input type="text" id="newAuthorFirstName" placeholder="Fornavn">
+                <input type="text" id="newAuthorLastName" placeholder="Etternavn">
+                <button type="button" id="saveNewAuthorBtn">Lagre forfatter</button>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label>Kategori</label>
+            <select id="categoryId">
+                <option value="" disabled selected>Velg kategori</option>
+            </select>
+            <div id="newCategoryDiv" style="display:none;" class="form-group">
+                <label>Ny Kategori</label>
+                <input type="text" id="newCategoryName" placeholder="Kategori">
+                <button type="button" id="saveNewCategoryBtn">Lagre kategori</button>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label>Beskrivelse</label>
+            <textarea id="description"></textarea>
+            <button type="submit">Lagre bok</button>
+        </div>
+    </form>
+
+</body>
+</html>

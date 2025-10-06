@@ -1,0 +1,6 @@
+@LibraryAPI_HostAddress = http://localhost:7198
+
+GET {{LibraryAPI_HostAddress}}/LibraryAPI/
+Accept: application/json
+
+###
